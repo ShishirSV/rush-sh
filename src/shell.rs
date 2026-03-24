@@ -23,7 +23,7 @@ impl Shell {
 
         if builtin_exists {
             let built_in = built_ins.get(&req.binary).unwrap();
-            self.last_exit_status = built_in.run(self, &req.args);
+            self.last_exit_status = built_in.run(self, &req.args, built_ins);
         }
     }
 

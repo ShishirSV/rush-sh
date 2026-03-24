@@ -15,10 +15,6 @@ fn main() {
             .expect("Failed to read line");
         let input = input.trim();
 
-        if input == "exit" {
-            break;
-        }
-
         match parse_input(input) {
             Some(command) => {
                 if built_ins.contains_key(&command.binary) {
