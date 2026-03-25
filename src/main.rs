@@ -15,15 +15,11 @@ fn main() {
             .expect("Failed to read line");
         let input = input.trim();
 
-        match parse_input(input) {
-            Some(command) => {
-                if built_ins.contains_key(&command.binary) {
-                    shell.run_command(command, &built_ins);
-                } else {
-                    shell.execute_external(command);
-                }
-            }
-            None => println!("Command not found"),
+        let request = parse_input(input);
+        if request.len() == 0 {
+            continue;
         }
+
+        shell.run_command(&request, &built_ins);
     }
 }
